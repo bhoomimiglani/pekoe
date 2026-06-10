@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <meta name="description" content="PëKœ — India's communal third space. Discuss, debate, earn PëKs."/>
+    <meta name="theme-color" content="#06060C"/>
+    <title>PëKœ — India's Communal Third Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" role="main" aria-label="Sign in to PëKœ">
+    <div class="login-bg" aria-hidden="true">
+        <span class="login-orb login-orb--ember"></span>
+        <span class="login-orb login-orb--purple"></span>
+        <span class="login-orb login-orb--teal"></span>
+    </div>
+    <div class="login-layout">
+        <div class="login-brand">
+            <div class="llogo llogo--hero">PëKœ</div>
+            <p class="ltag ltag--hero">India's communal third space — where every voice finds its platform and its reward.</p>
+            <ul class="login-value">
+                <li><span class="lv-icon">🔥</span><span><strong>Hot Takes</strong> — timed debates that matter</span></li>
+                <li><span class="lv-icon">⚔️</span><span><strong>Townhall</strong> — live Side A vs Side B</span></li>
+                <li><span class="lv-icon">✦</span><span><strong>PëKs</strong> — earn for posts, votes &amp; verify</span></li>
+            </ul>
+            <div class="login-trust" id="login-trust">
+                <span><strong id="trust-online">12K+</strong> online</span>
+                <span class="login-trust-dot">·</span>
+                <span><strong>100</strong> PëKs welcome bonus</span>
+            </div>
+        </div>
+        <div class="lcard">
+            <h2 class="lcard-title">Join the conversation</h2>
+            <label class="flbl" for="ln">Username</label>
+            <input class="lin" id="ln" type="text" placeholder="e.g. priya_blr" maxlength="24" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('le').focus()"/>
+            <label class="flbl" for="le">Email <span class="flbl-hint">(optional)</span></label>
+            <input class="lin" id="le" type="email" placeholder="you@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()"/>
+            <button type="button" class="btn-p" id="login-btn" onclick="doLogin()">Enter PëKœ →</button>
+            <p class="lbonus">🎁 New members: <strong>100 PëKs</strong> + Founder badge</p>
+        </div>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar(false)" aria-hidden="true"></div>
+
+    <nav id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-head">
+            <div class="slogo">PëKœ</div>
+            <button type="button" class="sidebar-close" onclick="toggleSidebar(false)" aria-label="Close menu">✕</button>
+        </div>
+        <div class="sstreak" id="streak-display">
+            <div class="sstreak-flame" aria-hidden="true">🔥</div>
+            <div class="sstreak-info">
+                <div class="sstreak-num" id="streak-num">0</div>
+                <div class="sstreak-lbl">Day Streak</div>
+            </div>
+        </div>
+        <div class="nav-group">
+            <div class="nitem active" data-view="home" role="button" tabindex="0" onclick="nav('home')"><span class="nicon" aria-hidden="true">🏠</span>Home Feed</div>
+            <div class="nitem" data-view="hottake" role="button" tabindex="0" onclick="nav('hottake')"><span class="nicon" aria-hidden="true">🔥</span>Hot Takes</div>
+            <div class="nitem" data-view="townhall" role="button" tabindex="0" onclick="nav('townhall')"><span class="nicon" aria-hidden="true">⚔️</span>Townhall</div>
+            <div class="nitem" data-view="circles" role="button" tabindex="0" onclick="nav('circles')"><span class="nicon" aria-hidden="true">🏘️</span>Circles</div>
+            <div class="nitem" data-view="verify" role="button" tabindex="0" onclick="nav('verify')"><span class="nicon" aria-hidden="true">✅</span>Verify</div>
+            <div class="nitem" data-view="quests" role="button" tabindex="0" onclick="nav('quests')"><span class="nicon" aria-hidden="true">🎯</span>Daily Quests</div>
+            <div class="nitem" data-view="leaderboard" role="button" tabindex="0" onclick="nav('leaderboard')"><span class="nicon" aria-hidden="true">🏆</span>Leaderboard</div>
+        </div>
+        <div class="slabel">Your Circles</div>
+        <div id="sbcirc" class="sidebar-circles"></div>
+        <div class="sbottom">
+            <div class="uchip" role="button" tabindex="0" onclick="nav('profile')" aria-label="Open profile">
+                <div class="uav" id="sbav" aria-hidden="true">?</div>
+                <div>
+                    <div class="uname" id="sbn">—</div>
+                    <div class="upeks" id="sbp">— PëKs</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="main">
+        <header id="topbar">
+            <button type="button" class="mob-menu" onclick="toggleSidebar(true)" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="topbar-titles">
+                <h1 class="ttitle" id="ttl">Home Feed</h1>
+                <p class="tsub" id="tsub">Discover what India is talking about</p>
+            </div>
+            <div class="tlive" title="Members online now">
+                <div class="pdot" aria-hidden="true"></div>
+                <span id="lc">—</span> online
+            </div>
+            <button type="button" class="bcreate" onclick="openModal()">
+                <span class="bcreate-icon" aria-hidden="true">+</span>
+                <span class="bcreate-label">Create Post</span>
+            </button>
+        </header>
+
+        <div id="content" role="region" aria-live="polite" aria-label="Page content"></div>
+
+        <footer class="site-footer">
+            <span class="site-footer-brand">PëKœ</span>
+            <span class="site-footer-dot" aria-hidden="true">·</span>
+            <span>Earn · Discuss · Verify</span>
+        </footer>
+    </div>
+</div>
+
+<!-- POST MODAL -->
+<div id="moverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this)closeModal()">
+    <div class="mcard" onclick="event.stopPropagation()">
+        <div class="mhead">
+            <h2 class="mtitle" id="modal-title">Create a Post</h2>
+            <button type="button" class="mclose" onclick="closeModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="mbody">
+            <p class="flbl">Post type</p>
+            <div class="tsel" role="group" aria-label="Post type">
+                <button type="button" class="tbtn sel" onclick="selType('regular',this)">💬 Regular</button>
+                <button type="button" class="tbtn" onclick="selType('hot',this)">🔥 Hot Take</button>
+                <button type="button" class="tbtn" onclick="selType('sage',this)">🧠 Sage Q&A</button>
+                <button type="button" class="tbtn" onclick="selType('townhall',this)">⚔️ Townhall</button>
+                <button type="button" class="tbtn" onclick="selType('poll',this)">📊 Poll</button>
+            </div>
+            <label class="flbl" for="pcirc">Circle</label>
+            <select class="ssel" id="pcirc" name="circle" aria-label="Choose a circle for your post"></select>
+            <label class="flbl" for="ptitle">Title</label>
+            <input class="finput" id="ptitle" name="title" placeholder="What's your take?" maxlength="200"/>
+            <label class="flbl" for="pbody">Body <span class="flbl-hint">(optional)</span></label>
+            <textarea class="finput" id="pbody" name="body" placeholder="Add more context…" rows="3"></textarea>
+            <div id="thextra" class="hidden">
+                <label class="flbl" for="tha">Side A label</label>
+                <input class="finput" id="tha" name="sideA" placeholder="e.g. Bengaluru"/>
+                <label class="flbl" for="thb">Side B label</label>
+                <input class="finput" id="thb" name="sideB" placeholder="e.g. Mumbai"/>
+            </div>
+            <div id="pollextra" class="hidden">
+                <label class="flbl" for="pollopts">Poll options (one per line, 2–4 options)</label>
+                <textarea class="finput" id="pollopts" name="pollOptions" placeholder="Option 1&#10;Option 2&#10;Option 3" rows="4"></textarea>
+            </div>
+            <div class="mfooter">
+                <p class="mearn">✦ Earn +5 PëKs for posting</p>
+                <button type="button" class="bsm" id="submit-post-btn" onclick="submitPost()">Post it →</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toasts" aria-live="polite" aria-label="Notifications"></div>
+<div id="xp-fountain" aria-hidden="true"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
